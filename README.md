@@ -57,7 +57,7 @@ Because the project is built with standard web technologies, you can run it imme
 ### Option 1: Using Python (Recommended)
 1. Open PowerShell or Terminal in the project root directory:
    ```powershell
-   cd "d:\Parth's\Project\Aanchal"
+   cd Aanchal
    ```
 2. Start the local server:
    ```powershell
@@ -88,6 +88,12 @@ You can also directly double-click `index.html` or open any of the HTML files in
 2. **Automated Verification Queue**: An administrative review dashboard for student moderators to verify NGO registration certificates (80G/12A/Darpan portal) before making community submissions public.
 3. **Transactional Email / SMS**: Integration with services like Resend or Twilio for instant confirmation receipts.
 4. **Hosting & Deployment**: Free, instant deployment via GitHub Pages, Cloudflare Pages, Vercel, or Netlify.
+
+---
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, focused contribution ideas, testing expectations, and directory verification requirements.
 
 ---
 
