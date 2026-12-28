@@ -1,0 +1,17 @@
+{
+  "name": "aanchal-directory-filter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-free filtering for Aanchal-style community donation directories",
+  "main": "js/directory-filter.js",
+  "files": [
+    "js/directory-filter.js",
+    "docs/directory-filter.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/directory-filter.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
