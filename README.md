@@ -71,6 +71,12 @@ You can also directly double-click `index.html` or open any of the HTML files in
 
 ---
 
+## Directory filter module and tests
+
+The directory uses a reusable, dependency-free module. See [the filter API and examples](docs/directory-filter.md). Run the regression suite with `node --test tests/directory-filter.test.cjs` (Node.js 20+). The package manifest is private to prevent accidental registry publication until licensing and release decisions are settled.
+
+---
+
 ## 🔍 Prototype Features & Production Roadmap
 
 ### What is Active in this MVP Prototype:

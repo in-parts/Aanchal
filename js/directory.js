@@ -23,58 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const data = typeof INITIATIVES_DATA !== 'undefined' ? INITIATIVES_DATA : [];
 
   function filterInitiatives() {
-    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    const city = cityFilter ? cityFilter.value : 'all';
-    const item = itemFilter ? itemFilter.value : 'all';
-    const method = methodFilter ? methodFilter.value : 'all';
-    const status = statusFilter ? statusFilter.value : 'all';
-
-    const filtered = data.filter(itemRecord => {
-      // City matching
-      if (city !== 'all') {
-        const matchesCity = itemRecord.city.toLowerCase() === city.toLowerCase() ||
-                            itemRecord.city.toLowerCase() === 'pan-india' ||
-                            itemRecord.serviceArea.toLowerCase().includes(city.toLowerCase());
-        if (!matchesCity) return false;
-      }
-
-      // Status matching
-      if (status !== 'all') {
-        if (status === 'sample' && !itemRecord.isDemoSample) return false;
-        if (status === 'public' && itemRecord.isDemoSample) return false;
-      }
-
-      // Method matching
-      if (method !== 'all') {
-        const hasMethod = itemRecord.donationMethods.some(m => 
-          m.toLowerCase().includes(method.toLowerCase())
-        );
-        if (!hasMethod) return false;
-      }
-
-      // Item matching
-      if (item !== 'all') {
-        const hasItem = itemRecord.acceptedItems.some(i => 
-          i.toLowerCase().includes(item.toLowerCase())
-        );
-        if (!hasItem) return false;
-      }
-
-      // Text search matching
-      if (query) {
-        const searchCorpus = `
-          ${itemRecord.name}
-          ${itemRecord.city}
-          ${itemRecord.serviceArea}
-          ${itemRecord.tagline}
-          ${itemRecord.description}
-          ${itemRecord.acceptedItems.join(' ')}
-        `.toLowerCase();
-
-        if (!searchCorpus.includes(query)) return false;
-      }
-
-      return true;
+    const filtered = AanchalDirectory.filterInitiatives(data, {
+      query: searchInput ? searchInput.value : '',
+      city: cityFilter ? cityFilter.value : 'all',
+      item: itemFilter ? itemFilter.value : 'all',
+      method: methodFilter ? methodFilter.value : 'all',
+      status: statusFilter ? statusFilter.value : 'all'
     });
 
     renderCards(filtered);
