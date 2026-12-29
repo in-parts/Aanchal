@@ -177,6 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const id = btn.getAttribute('data-id');
         const record = data.find(r => r.id === id);
         if (record) {
+          // Some browsers don't focus a button on click. The dialog restores
+          // focus to whichever element was active when showModal() ran.
+          btn.focus({ preventScroll: true });
           openDetailModal(record);
         }
       });
@@ -191,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="badge ${record.isDemoSample ? 'badge-sample' : 'badge-public'}" style="margin-bottom: 0.75rem;">
           ${record.verificationStatus}
         </span>
-        <h2 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--color-forest); margin-bottom: 0.5rem;">
+        <h2 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--color-forest); margin-bottom: 0.5rem;">
           ${record.name}
         </h2>
         <p style="font-size: 1rem; color: var(--text-secondary); line-height: 1.5;">${record.description}</p>
@@ -208,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
         <div style="background: var(--color-ivory-light); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
           <h4 style="font-size: 0.95rem; font-weight: 700; color: #198754; margin-bottom: 0.75rem;">✓ Accepted Clothing</h4>
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.88rem; color: var(--text-secondary);">
@@ -235,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p style="margin-top: 0.35rem;"><strong>Center Notes:</strong> ${record.addressNotes}</p>
       </div>
 
-      <div style="display: flex; gap: 1rem; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
         ${record.contactInfo.verifiedUrl ? `
           <a href="${record.contactInfo.website}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Visit Official Website (${new URL(record.contactInfo.website).hostname})
@@ -250,13 +253,16 @@ document.addEventListener('DOMContentLoaded', () => {
             Illustrative Sample Entry
           </button>
         `}
-        <button class="btn btn-outline-subtle" onclick="document.getElementById('initiativeModal').classList.remove('active')">
+        <button id="modalFooterCloseBtn" class="btn btn-outline-subtle">
           Close
         </button>
       </div>
     `;
 
-    modalOverlay.classList.add('active');
+    const footerClose = document.getElementById('modalFooterCloseBtn');
+    footerClose.addEventListener('click', () => modalOverlay.close());
+    modalOverlay.showModal();
+    modalOverlay.querySelector('.modal-dialog').scrollTop = 0;
   }
 
   function resetAll() {
@@ -280,15 +286,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
 
   if (modalClose) {
-    modalClose.addEventListener('click', () => {
-      modalOverlay.classList.remove('active');
-    });
+    modalClose.addEventListener('click', () => modalOverlay.close());
   }
 
   if (modalOverlay) {
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) {
-        modalOverlay.classList.remove('active');
+        modalOverlay.close();
+      }
+    });
+
+    // Wrap at the two close buttons instead of tabbing into browser chrome.
+    modalOverlay.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const footerClose = document.getElementById('modalFooterCloseBtn');
+      if (e.shiftKey && (e.target === modalClose || e.target === modalOverlay)) {
+        e.preventDefault();
+        footerClose.focus();
+      } else if (!e.shiftKey && e.target === footerClose) {
+        e.preventDefault();
+        modalClose.focus();
       }
     });
   }

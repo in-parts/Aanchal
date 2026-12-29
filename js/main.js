@@ -52,11 +52,13 @@ function initMobileNav() {
  * Global Toast Notification System
  */
 function showToast(message, duration = 3500) {
-  let container = document.querySelector('.toast-container');
+  // Notifications for a modal action need to appear above its backdrop.
+  const host = document.querySelector('dialog[open]') || document.body;
+  let container = host.querySelector(':scope > .toast-container');
   if (!container) {
     container = document.createElement('div');
     container.className = 'toast-container';
-    document.body.appendChild(container);
+    host.appendChild(container);
   }
 
   const toast = document.createElement('div');
