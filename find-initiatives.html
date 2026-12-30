@@ -108,6 +108,7 @@
         </div>
 
         <div class="directory-controls">
+          <label for="directorySearch" class="search-label">Search initiatives</label>
           <div class="search-bar-wrap">
             <span class="search-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -167,13 +168,13 @@
           </div>
 
           <div class="active-filters-bar">
-            <span id="resultCount" style="font-weight: 600; color: var(--color-forest);">Loading initiatives...</span>
+            <span id="resultCount" role="status" aria-live="polite" aria-atomic="true" style="font-weight: 600; color: var(--color-forest);">Loading initiatives...</span>
             <button id="resetFilters" class="reset-filters-btn">Reset All Filters</button>
           </div>
         </div>
 
         <!-- Directory Grid -->
-        <div id="directoryGrid" class="directory-grid" aria-live="polite">
+        <div id="directoryGrid" class="directory-grid">
           <!-- Dynamically populated via js/directory.js -->
         </div>
       </div>

@@ -823,12 +823,18 @@ section {
   min-width: 180px;
 }
 
-.filter-label {
+.filter-label,
+.search-label {
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 0.35rem;
 }
 
 .filter-select {
